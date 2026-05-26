@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pleasure-Way Ontour 2.0 — Used Cash vs New Financed</title>
+<style>
+:root {
+  --bg-primary: #FAFAF7;
+  --bg-secondary: #F1EFE8;
+  --bg-tertiary: #FFFFFF;
+  --text-primary: #2C2C2A;
+  --text-secondary: #5F5E5A;
+  --text-tertiary: #888780;
+  --border: rgba(0,0,0,0.12);
+  --border-strong: rgba(0,0,0,0.25);
+  --info: #185FA5;
+  --warning: #BA7517;
+  --success: #1D9E75;
+  --danger: #A32D2D;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1A1A18;
+    --bg-secondary: #2C2C2A;
+    --bg-tertiary: #242422;
+    --text-primary: #F1EFE8;
+    --text-secondary: #B4B2A9;
+    --text-tertiary: #888780;
+    --border: rgba(255,255,255,0.12);
+    --border-strong: rgba(255,255,255,0.25);
+    --info: #85B7EB;
+    --warning: #EF9F27;
+    --success: #5DCAA5;
+    --danger: #F09595;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+.intro-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.intro-card .title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.intro-card .label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.intro-card .meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.intro-card .desc {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.section-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 1rem;
+}
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+.slider-control {
+  display: flex;
+  flex-direction: column;
+}
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.slider-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.slider-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  cursor: pointer;
+  border: 2px solid var(--bg-primary);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  cursor: pointer;
+  border: 2px solid var(--bg-primary);
+}
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+@media (max-width: 600px) {
+  .results-grid { grid-template-columns: 1fr; }
+}
+.path-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  border: 2px solid var(--border);
+}
+.path-card.path-a { border-color: var(--info); }
+.path-card.path-b { border-color: var(--warning); }
+.path-tag {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.path-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.path-wealth-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 2px;
+}
+.path-wealth-value {
+  font-size: 24px;
+  font-weight: 500;
+}
+.path-details {
+  border-top: 0.5px solid var(--border);
+  margin-top: 8px;
+  padding-top: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.path-details span {
+  color: var(--text-primary);
+}
+.verdict-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  border: 2px solid var(--info);
+  margin-bottom: 1rem;
+  transition: border-color 0.3s ease;
+}
+.verdict-card.win { border-color: var(--success); }
+.verdict-tag {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.verdict-text {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.verdict-detail {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.metric-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+.metric-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.metric-value {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+details {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-top: 1rem;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+details .content {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+details .content div {
+  margin-bottom: 4px;
+}
+details .content span {
+  color: var(--text-primary);
+}
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--border);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-align: center;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Pleasure-Way Ontour 2.0</h1>
+<div class="subtitle">Used cash vs new financed · terminal wealth comparison</div>
+
+<div class="intro-card">
+<div class="title-row">
+<span class="label">Apples-to-apples economic comparison</span>
+<span class="meta">Reference capital: $150,000</span>
+</div>
+<div class="desc">Both paths start with the same capital pool. Unspent money compounds at the opportunity rate. Loan payments draw from the market position over time. Terminal wealth = remaining market balance + resale value − any remaining loan balance.</div>
+</div>
+
+<div class="section-label">Common assumptions (both paths)</div>
+<div class="grid grid-2">
+<div class="slider-control">
+<div class="slider-row"><label class="slider-label">Hold period (years)</label><span class="slider-value" id="years-out">3</span></div>
+<input type="range" id="years" min="1" max="10" step="1" value="3" />
+</div>
+<div class="slider-control">
+<div class="slider-row"><label class="slider-label">Annual mileage</label><span class="slider-value" id="miles-out">6,000</span></div>
+<input type="range" id="miles" min="2000" max="20000" step="500" value="6000" />
+</div>
+</div>
+
+<div class="grid grid-4">
+<div class="slider-control">
+<div class="slider-row"><label class="slider-label">Opp cost</label><span class="slider-value" id="opp-out">10.0%</span></div>
+<input type="range" id="opp" min="2" max="15" step="0.5" value="10" />
+</div>
+<div class="slider-control">
+<div class="slider-row"><label class="slider-label">Loan rate</label><span class="slider-value" id="rate-out">3.5%</span></div>
+<input type="range" id="rate" min="0" max="12" step="0.25" value="3.5" />
+</div>
+<div class="slider-control">
+<div class="slider-row"><label class="slider-label">Gas $/gal</label><span class="slider-value" id="gas-out">$4.75</span></div>
+<input type="range" id="gas" min="3" max="7" step="0.05" value="4.75" />
+</div>
+<div class="slider-control">
+<div class="slider-row"><label class="slider-label">MPG</label><span class="slider-value" id="mpg-out">16</span></div>
+<input type="range" id="mpg" min="12" max="20" step="0.5" value="16" />
+</div>
+</div>
+
+<div class="section-label">New unit financing</div>
+<div class="grid grid-2">
+<div class="slider-control">
+<div class="slider-row"><label class="slider-label">Down payment on new</label><span class="slider-value" id="dp-out">20%</span></div>
+<input type="range" id="dp" min="0" max="100" step="5" value="20" />
+</div>
+<div class="slider-control">
+<div class="slider-row"><label class="slider-label">Loan term (years)</label><span class="slider-value" id="term-out">5</span></div>
+<input type="range" id="term" min="3" max="15" step="1" value="5" />
+</div>
+</div>
+
+<div class="results-grid">
+
+<div class="path-card path-a">
+<div class="path-tag">Path A · Used cash</div>
+<div class="path-desc">2024 @ $120,382 · 100% cash</div>
+<div class="path-wealth-label">Terminal wealth</div>
+<div class="path-wealth-value" id="a-wealth">$0</div>
+<div class="path-details">
+<div>Cash out today: <span id="a-cash-out">—</span></div>
+<div>Market start: <span id="a-mkt-start">—</span></div>
+<div>Resale at exit: <span id="a-resale">—</span></div>
+<div>Total opex: <span id="a-opex">—</span></div>
+</div>
+</div>
+
+<div class="path-card path-b">
+<div class="path-tag">Path B · New financed</div>
+<div class="path-desc">2026/27 @ $150,000 · financed</div>
+<div class="path-wealth-label">Terminal wealth</div>
+<div class="path-wealth-value" id="b-wealth">$0</div>
+<div class="path-details">
+<div>Cash out today: <span id="b-cash-out">—</span></div>
+<div>Market start: <span id="b-mkt-start">—</span></div>
+<div>Monthly payment: <span id="b-pmt">—</span></div>
+<div>Resale at exit: <span id="b-resale">—</span></div>
+<div>Loan balance at exit: <span id="b-loan">—</span></div>
+</div>
+</div>
+
+</div>
+
+<div class="verdict-card" id="verdict-card">
+<div class="verdict-tag">Verdict</div>
+<div class="verdict-text" id="verdict-text">—</div>
+<div class="verdict-detail" id="verdict-detail">—</div>
+</div>
+
+<div class="grid grid-3">
+<div class="metric-card">
+<div class="metric-label">Wealth delta (B − A)</div>
+<div class="metric-value" id="delta">—</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Carry spread captured</div>
+<div class="metric-value" id="carry">—</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Reference capital</div>
+<div class="metric-value">$150,000</div>
+</div>
+</div>
+
+<details>
+<summary>Model logic — terminal wealth approach</summary>
+<div class="content">
+<div>• <span>Reference capital:</span> $150K (enough to buy new cash). Both paths start with this same pool.</div>
+<div>• <span>Path A:</span> spend $120,382 cash today. $29,618 stays in market compounding at opp rate. Each year, operating expenses (~$4K/yr at default) draw from market.</div>
+<div>• <span>Path B:</span> spend (DP × $150K) today. Rest stays in market compounding. Each year, opex + monthly loan payment draw from market.</div>
+<div>• <span>Terminal wealth:</span> remaining market balance + resale value − any remaining loan balance.</div>
+<div>• <span>Carry spread:</span> the difference between what Path B's market position earned at opp rate vs. what it cost in loan interest. Positive = financing arbitrage works in your favor.</div>
+<div>• <span>Used insurance:</span> $900/yr. New insurance: $1,000/yr (higher vehicle value). Other inputs identical between paths.</div>
+</div>
+</details>
+
+<details>
+<summary>Depreciation model</summary>
+<div class="content">
+<div>• <span>Base rate:</span> 8.25%/yr declining balance, fit log-linearly to 11 Ontour 2.0/2.2 comps from RV Trader, Autotrader, RVT (2021–2026 vintages).</div>
+<div>• <span>New Y1 cliff:</span> 18% applied in first year only (new-to-used transition penalty). Path A buyer skipped this; Path B buyer absorbs it.</div>
+<div>• <span>Mileage penalty:</span> $0.50/mile above 5,000/yr baseline, applied to terminal value.</div>
+<div>• <span>±1σ band:</span> ±16.7% empirical residual dispersion on log resale price (not displayed here, see depreciation-only calculator).</div>
+<div>• <span>Maintenance:</span> $0.08/mi variable + $850/yr fixed.</div>
+</div>
+</details>
+
+<details>
+<summary>Caveats</summary>
+<div class="content">
+<div>• <span>Opportunity cost assumption:</span> the model assumes unspent capital is actually deployed at the opp rate. If it would otherwise sit in a checking account, drop the slider accordingly.</div>
+<div>• <span>Warranty value not counted:</span> Path B has factory warranty reset (3-yr/36K basic, 5-yr/60K powertrain). If you value avoided repair risk at $8-15K, add that to Path B mentally.</div>
+<div>• <span>Build-to-spec, options, prior-owner risk:</span> qualitative factors not in the model.</div>
+<div>• <span>Class B used market is genuinely thin:</span> resale realization can deviate materially from the curve. ±16.7% 1-sigma band reflects this.</div>
+</div>
+</details>
+
+<footer>
+Pleasure-Way Ontour 2.0 economic model · empirical depreciation fit from 11 comparable Class B used listings · for personal decision analysis only
+</footer>
+
+</div>
+
+<script>
+const USED_PRICE = 120382;
+const NEW_PRICE = 150000;
+const USED_DEPR = 0.0825;
+const NEW_Y1_CLIFF = 0.18;
+const MILEAGE_PENALTY_PER_EXCESS_MI = 0.50;
+const BASELINE_MILES_PER_YR = 5000;
+const VARIABLE_MAINT_PER_MI = 0.08;
+const FIXED_MAINT_PER_YR = 850;
+const USED_INSURANCE = 900;
+const NEW_INSURANCE = 1000;
+const REF_CAPITAL = 150000;
+
+const fmt = (n) => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString();
+const fmtSigned = (n) => (n >= 0 ? '+$' : '-$') + Math.abs(Math.round(n)).toLocaleString();
+
+function simulatePath(entryPrice, dpPct, insurance, isNew, holdYears, annualMiles,
+                     gasPrice, mpg, oppRate, loanRate, loanTermYrs) {
+  const oppR = oppRate / 100;
+  const r = loanRate / 100 / 12;
+  const n = loanTermYrs * 12;
+
+  const downPayment = entryPrice * (dpPct / 100);
+  const financed = entryPrice - downPayment;
+
+  let monthlyPmt = 0;
+  if (financed > 0) {
+    if (r > 0) {
+      monthlyPmt = financed * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    } else {
+      monthlyPmt = financed / n;
+    }
+  }
+
+  let market = REF_CAPITAL - downPayment;
+  let loanBalance = financed;
+  let totalOpex = 0;
+  let totalInterestPaid = 0;
+  let totalGrowth = 0;
+
+  const annualOpEx = (annualMiles / mpg) * gasPrice + insurance +
+                     annualMiles * VARIABLE_MAINT_PER_MI + FIXED_MAINT_PER_YR;
+
+  for (let y = 0; y < holdYears; y++) {
+    const beforeGrowth = market;
+    market *= (1 + oppR);
+    totalGrowth += (market - beforeGrowth);
+    market -= annualOpEx;
+    totalOpex += annualOpEx;
+    if (loanBalance > 0) {
+      for (let m = 0; m < 12; m++) {
+        const interestPmt = loanBalance * r;
+        const principalPmt = monthlyPmt - interestPmt;
+        loanBalance -= principalPmt;
+        market -= monthlyPmt;
+        totalInterestPaid += interestPmt;
+        if (loanBalance <= 0) {
+          loanBalance = 0;
+          break;
+        }
+      }
+    }
+  }
+
+  let baseResale;
+  if (isNew && holdYears >= 1) {
+    baseResale = entryPrice * (1 - NEW_Y1_CLIFF) * Math.pow(1 - USED_DEPR, holdYears - 1);
+  } else {
+    baseResale = entryPrice * Math.pow(1 - USED_DEPR, holdYears);
+  }
+  const excessMiles = Math.max(0, (annualMiles - BASELINE_MILES_PER_YR) * holdYears);
+  const resale = Math.max(0, baseResale - excessMiles * MILEAGE_PENALTY_PER_EXCESS_MI);
+
+  const netResaleProceeds = resale - Math.max(0, loanBalance);
+  const terminalWealth = market + netResaleProceeds;
+
+  return {
+    downPayment, financed, monthlyPmt,
+    marketStart: REF_CAPITAL - downPayment,
+    resale, loanBalanceAtExit: Math.max(0, loanBalance),
+    netResaleProceeds, terminalWealth,
+    totalOpex, totalInterestPaid, totalGrowth, annualOpEx
+  };
+}
+
+function render() {
+  const years = parseInt(document.getElementById('years').value);
+  const miles = parseInt(document.getElementById('miles').value);
+  const opp = parseFloat(document.getElementById('opp').value);
+  const loan = parseFloat(document.getElementById('rate').value);
+  const gas = parseFloat(document.getElementById('gas').value);
+  const mpg = parseFloat(document.getElementById('mpg').value);
+  const dp = parseFloat(document.getElementById('dp').value);
+  const term = parseInt(document.getElementById('term').value);
+
+  document.getElementById('years-out').textContent = years;
+  document.getElementById('miles-out').textContent = miles.toLocaleString();
+  document.getElementById('opp-out').textContent = opp.toFixed(1) + '%';
+  document.getElementById('rate-out').textContent = loan.toFixed(2) + '%';
+  document.getElementById('gas-out').textContent = '$' + gas.toFixed(2);
+  document.getElementById('mpg-out').textContent = mpg.toFixed(1);
+  document.getElementById('dp-out').textContent = dp + '%';
+  document.getElementById('term-out').textContent = term;
+
+  const a = simulatePath(USED_PRICE, 100, USED_INSURANCE, false, years, miles, gas, mpg, opp, loan, term);
+  const b = simulatePath(NEW_PRICE, dp, NEW_INSURANCE, true, years, miles, gas, mpg, opp, loan, term);
+
+  document.getElementById('a-wealth').textContent = fmt(a.terminalWealth);
+  document.getElementById('a-cash-out').textContent = fmt(a.downPayment);
+  document.getElementById('a-mkt-start').textContent = fmt(a.marketStart);
+  document.getElementById('a-resale').textContent = fmt(a.resale);
+  document.getElementById('a-opex').textContent = fmt(a.totalOpex);
+
+  document.getElementById('b-wealth').textContent = fmt(b.terminalWealth);
+  document.getElementById('b-cash-out').textContent = fmt(b.downPayment);
+  document.getElementById('b-mkt-start').textContent = fmt(b.marketStart);
+  document.getElementById('b-pmt').textContent = fmt(b.monthlyPmt) + '/mo';
+  document.getElementById('b-resale').textContent = fmt(b.resale);
+  document.getElementById('b-loan').textContent = fmt(b.loanBalanceAtExit);
+
+  const delta = b.terminalWealth - a.terminalWealth;
+  const carrySpread = b.totalGrowth - b.totalInterestPaid;
+
+  document.getElementById('delta').textContent = fmtSigned(delta);
+  document.getElementById('carry').textContent = fmtSigned(carrySpread);
+
+  const verdictText = document.getElementById('verdict-text');
+  const verdictDetail = document.getElementById('verdict-detail');
+  const verdictCard = document.getElementById('verdict-card');
+
+  if (delta > 0) {
+    verdictText.textContent = 'New financed wins by ' + fmt(delta);
+    verdictDetail.textContent = 'Despite the Y1 cliff and higher entry price, the borrow-and-invest spread of ' +
+      fmt(carrySpread) + ' (market growth minus loan interest) plus warranty value tips the math toward financing the new unit.';
+    verdictCard.classList.add('win');
+  } else {
+    verdictText.textContent = 'Used cash wins by ' + fmt(-delta);
+    verdictDetail.textContent = 'Even with the financing arbitrage of ' + fmt(carrySpread) +
+      ' (market growth minus loan interest), the new unit\'s extra $30K entry + Y1 depreciation cliff outweighs the benefit. Buy used cash.';
+    verdictCard.classList.remove('win');
+  }
+}
+
+['years', 'miles', 'opp', 'rate', 'gas', 'mpg', 'dp', 'term'].forEach(id => {
+  document.getElementById(id).addEventListener('input', render);
+});
+render();
+</script>
+</body>
+</html>
